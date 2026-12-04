@@ -29,7 +29,7 @@ public sealed class ChunkData
 	public BlockType GetBlock(int x, int y, int z)
 	{
 		if (!IsInside(x, y, z))
-			return BlockType.Air;
+		return BlockType.Air;
 
 		int index = GameConfig.GetBlockIndex(x, y, z);
 
@@ -39,7 +39,7 @@ public sealed class ChunkData
 	public void SetBlock(int x, int y, int z, BlockType type)
 	{
 		if (!IsInside(x, y, z))
-			return;
+		return;
 
 		int index = GameConfig.GetBlockIndex(x, y, z);
 
@@ -49,10 +49,10 @@ public sealed class ChunkData
 	public static bool IsInside(int x, int y, int z)
 	{
 		return x >= 0 &&
-			   x < GameConfig.ChunkSize &&
-			   z >= 0 &&
-			   z < GameConfig.ChunkSize &&
-			   y >= 0 &&
-			   y < GameConfig.WorldHeight;
+		   x < GameConfig.ChunkSize &&
+		   z >= 0 &&
+		   z < GameConfig.ChunkSize &&
+		   y >= 0 &&
+		   y < GameConfig.WorldHeight;
 	}
 }

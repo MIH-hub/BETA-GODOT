@@ -32,17 +32,17 @@ public partial class MobSpawner : Node3D
 	public override void _Process(double delta)
 	{
 		if (_player == null || _world == null)
-			return;
+		return;
 
 		_spawnTimer -= (float)delta;
 
 		if (_spawnTimer > 0)
-			return;
+		return;
 
 		_spawnTimer = 5f;
 
 		if (GetTree().GetNodesInGroup("passive_mobs").Count >= MaxMobs)
-			return;
+		return;
 
 		SpawnMob();
 	}
@@ -55,17 +55,17 @@ public partial class MobSpawner : Node3D
 			float distance = _random.RandfRange(10f, SpawnRadius);
 
 			int x = Mathf.RoundToInt(
-				_player.GlobalPosition.X + Mathf.Cos(angle) * distance
+			_player.GlobalPosition.X + Mathf.Cos(angle) * distance
 			);
 
 			int z = Mathf.RoundToInt(
-				_player.GlobalPosition.Z + Mathf.Sin(angle) * distance
+			_player.GlobalPosition.Z + Mathf.Sin(angle) * distance
 			);
 
 			int y = FindSurface(x, z);
 
 			if (y < 1)
-				continue;
+			continue;
 
 			var mob = new PassiveMob();
 
@@ -88,7 +88,7 @@ public partial class MobSpawner : Node3D
 			BlockType block = _world.GetBlock(x, y, z);
 
 			if (block != BlockType.Air)
-				return y;
+			return y;
 		}
 
 		return -1;

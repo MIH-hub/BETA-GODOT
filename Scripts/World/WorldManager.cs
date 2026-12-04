@@ -59,7 +59,7 @@ public partial class WorldManager : Node3D
 	public void SetSeed(int seed)
 	{
 		if (_initialized)
-			return;
+		return;
 
 		_seed = seed;
 	}
@@ -72,7 +72,7 @@ public partial class WorldManager : Node3D
 	public override void _Process(double delta)
 	{
 		if (!_initialized)
-			return;
+		return;
 
 		ProcessGenerationJobs();
 
@@ -88,7 +88,7 @@ public partial class WorldManager : Node3D
 		_desiredChunks.Clear();
 
 		Vector2I center =
-			GameConfig.WorldToChunk(_focusPosition);
+		GameConfig.WorldToChunk(_focusPosition);
 
 		int radius = GameConfig.RenderDistance;
 
@@ -97,8 +97,8 @@ public partial class WorldManager : Node3D
 			for (int z = -radius; z <= radius; z++)
 			{
 				Vector2I position = new(
-					center.X + x,
-					center.Y + z
+				center.X + x,
+				center.Y + z
 				);
 
 				_desiredChunks.Add(position);
@@ -111,25 +111,25 @@ public partial class WorldManager : Node3D
 		RefreshDesiredChunks();
 
 		if (_generationJobs.Count >=
-			GameConfig.MaxConcurrentChunkJobs)
-			return;
+		GameConfig.MaxConcurrentChunkJobs)
+		return;
 
 		Vector2I center =
-			GameConfig.WorldToChunk(_focusPosition);
+		GameConfig.WorldToChunk(_focusPosition);
 
 		List<Vector2I> missing = _desiredChunks
-			.Where(position =>
-				!_chunkData.ContainsKey(position) &&
-				!_generationJobs.ContainsKey(position))
-			.OrderBy(position =>
-				position.DistanceSquaredTo(center))
-			.ToList();
+		.Where(position =>
+		!_chunkData.ContainsKey(position) &&
+		!_generationJobs.ContainsKey(position))
+		.OrderBy(position =>
+		position.DistanceSquaredTo(center))
+		.ToList();
 
 		foreach (Vector2I position in missing)
 		{
 			if (_generationJobs.Count >=
-				GameConfig.MaxConcurrentChunkJobs)
-				break;
+			GameConfig.MaxConcurrentChunkJobs)
+			break;
 
 			StartChunkGeneration(position);
 		}
@@ -139,13 +139,13 @@ public partial class WorldManager : Node3D
 	{
 		// FastNoiseLite используется только в главном потоке.
 		TerrainInputs inputs =
-			_terrainGenerator.PrepareInputs(position);
+		_terrainGenerator.PrepareInputs(position);
 
 		Task<ChunkData> job = Task.Run(() =>
 		{
 			return TerrainGenerator.GenerateChunk(
-				position,
-				inputs
+			position,
+			inputs
 			);
 		});
 
@@ -159,25 +159,25 @@ public partial class WorldManager : Node3D
 		foreach (var pair in _generationJobs)
 		{
 			if (!pair.Value.IsCompleted)
-				continue;
+			continue;
 
 			completed.Add(pair.Key);
 
 			if (pair.Value.IsFaulted)
 			{
 				GD.PrintErr(
-					$"Chunk generation failed: {pair.Key}. " +
-					$"{pair.Value.Exception}"
+				$"Chunk generation failed: {pair.Key}. " +
+				$"{pair.Value.Exception}"
 				);
 
 				continue;
 			}
 
 			if (pair.Value.IsCanceled)
-				continue;
+			continue;
 
 			if (!_desiredChunks.Contains(pair.Key))
-				continue;
+			continue;
 
 			ChunkData data = pair.Value.Result;
 
@@ -220,9 +220,9 @@ public partial class WorldManager : Node3D
 	private void ScheduleMesh(Vector2I position)
 	{
 		if (!_chunkData.TryGetValue(
-			position,
-			out ChunkData data))
-			return;
+		position,
+		out ChunkData data))
+		return;
 
 		if (_meshJobs.ContainsKey(position))
 		{
@@ -243,22 +243,22 @@ public partial class WorldManager : Node3D
 		foreach (Vector2I direction in directions)
 		{
 			Vector2I neighborPosition =
-				position + direction;
+			position + direction;
 
 			if (_chunkData.TryGetValue(
-				neighborPosition,
-				out ChunkData neighborData))
+			neighborPosition,
+			out ChunkData neighborData))
 			{
 				neighborSnapshots[neighborPosition] =
-					neighborData.Blocks;
+				neighborData.Blocks;
 			}
 		}
 
 		Task<ChunkData> job = Task.Run(() =>
 		{
 			ChunkMeshBuilder.Build(
-				data,
-				neighborSnapshots
+			data,
+			neighborSnapshots
 			);
 
 			return data;
@@ -274,31 +274,31 @@ public partial class WorldManager : Node3D
 		foreach (var pair in _meshJobs)
 		{
 			if (!pair.Value.IsCompleted)
-				continue;
+			continue;
 
 			completed.Add(pair.Key);
 
 			if (pair.Value.IsFaulted)
 			{
 				GD.PrintErr(
-					$"Mesh generation failed: {pair.Key}. " +
-					$"{pair.Value.Exception}"
+				$"Mesh generation failed: {pair.Key}. " +
+				$"{pair.Value.Exception}"
 				);
 
 				continue;
 			}
 
 			if (pair.Value.IsCanceled)
-				continue;
+			continue;
 
 			if (!_desiredChunks.Contains(pair.Key))
-				continue;
+			continue;
 
 			ChunkData data = pair.Value.Result;
 
 			if (_chunks.TryGetValue(
-				pair.Key,
-				out Chunk existingChunk))
+			pair.Key,
+			out Chunk existingChunk))
 			{
 				existingChunk.UpdateData(data);
 			}
@@ -307,13 +307,13 @@ public partial class WorldManager : Node3D
 				Chunk newChunk = new();
 
 				newChunk.Name =
-					$"Chunk_{pair.Key.X}_{pair.Key.Y}";
+				$"Chunk_{pair.Key.X}_{pair.Key.Y}";
 
 				AddChild(newChunk);
 
 				newChunk.Initialize(
-					data,
-					_chunkMaterial
+				data,
+				_chunkMaterial
 				);
 
 				_chunks[pair.Key] = newChunk;
@@ -325,7 +325,7 @@ public partial class WorldManager : Node3D
 			_meshJobs.Remove(position);
 
 			if (_dirtyMeshes.Remove(position) &&
-				_desiredChunks.Contains(position))
+			_desiredChunks.Contains(position))
 			{
 				ScheduleMesh(position);
 			}
@@ -335,21 +335,21 @@ public partial class WorldManager : Node3D
 	private void UnloadDistantChunks()
 	{
 		Vector2I center =
-			GameConfig.WorldToChunk(_focusPosition);
+		GameConfig.WorldToChunk(_focusPosition);
 
 		List<Vector2I> toRemove = new();
 
 		foreach (Vector2I position in _chunks.Keys)
 		{
 			if (!_desiredChunks.Contains(position))
-				toRemove.Add(position);
+			toRemove.Add(position);
 		}
 
 		foreach (Vector2I position in toRemove)
 		{
 			if (_chunks.TryGetValue(
-				position,
-				out Chunk chunk))
+			position,
+			out Chunk chunk))
 			{
 				chunk.QueueFree();
 			}
@@ -363,110 +363,110 @@ public partial class WorldManager : Node3D
 	}
 
 	public BlockType GetBlock(
-		int worldX,
-		int worldY,
-		int worldZ)
+	int worldX,
+	int worldY,
+	int worldZ)
 	{
 		if (worldY < 0 ||
-			worldY >= GameConfig.WorldHeight)
-			return BlockType.Air;
+		worldY >= GameConfig.WorldHeight)
+		return BlockType.Air;
 
 		int chunkX = Mathf.FloorToInt(
-			worldX / (float)GameConfig.ChunkSize
+		worldX / (float)GameConfig.ChunkSize
 		);
 
 		int chunkZ = Mathf.FloorToInt(
-			worldZ / (float)GameConfig.ChunkSize
+		worldZ / (float)GameConfig.ChunkSize
 		);
 
 		Vector2I chunkPosition = new(chunkX, chunkZ);
 
 		if (!_chunkData.TryGetValue(
-			chunkPosition,
-			out ChunkData chunk))
-			return BlockType.Air;
+		chunkPosition,
+		out ChunkData chunk))
+		return BlockType.Air;
 
 		int localX =
-			((worldX % GameConfig.ChunkSize) +
-			 GameConfig.ChunkSize) %
-			GameConfig.ChunkSize;
+		((worldX % GameConfig.ChunkSize) +
+		 GameConfig.ChunkSize) %
+		GameConfig.ChunkSize;
 
 		int localZ =
-			((worldZ % GameConfig.ChunkSize) +
-			 GameConfig.ChunkSize) %
-			GameConfig.ChunkSize;
+		((worldZ % GameConfig.ChunkSize) +
+		 GameConfig.ChunkSize) %
+		GameConfig.ChunkSize;
 
 		return chunk.GetBlock(
-			localX,
-			worldY,
-			localZ
+		localX,
+		worldY,
+		localZ
 		);
 	}
 
 	public bool SetBlock(
-		int worldX,
-		int worldY,
-		int worldZ,
-		BlockType type)
+	int worldX,
+	int worldY,
+	int worldZ,
+	BlockType type)
 	{
 		if (worldY < 0 ||
-			worldY >= GameConfig.WorldHeight)
-			return false;
+		worldY >= GameConfig.WorldHeight)
+		return false;
 
 		int chunkX = Mathf.FloorToInt(
-			worldX / (float)GameConfig.ChunkSize
+		worldX / (float)GameConfig.ChunkSize
 		);
 
 		int chunkZ = Mathf.FloorToInt(
-			worldZ / (float)GameConfig.ChunkSize
+		worldZ / (float)GameConfig.ChunkSize
 		);
 
 		Vector2I position = new(chunkX, chunkZ);
 
 		if (!_chunkData.TryGetValue(
-			position,
-			out ChunkData chunk))
-			return false;
+		position,
+		out ChunkData chunk))
+		return false;
 
 		int localX =
-			((worldX % GameConfig.ChunkSize) +
-			 GameConfig.ChunkSize) %
-			GameConfig.ChunkSize;
+		((worldX % GameConfig.ChunkSize) +
+		 GameConfig.ChunkSize) %
+		GameConfig.ChunkSize;
 
 		int localZ =
-			((worldZ % GameConfig.ChunkSize) +
-			 GameConfig.ChunkSize) %
-			GameConfig.ChunkSize;
+		((worldZ % GameConfig.ChunkSize) +
+		 GameConfig.ChunkSize) %
+		GameConfig.ChunkSize;
 
 		BlockType oldBlock = chunk.GetBlock(
-			localX,
-			worldY,
-			localZ
+		localX,
+		worldY,
+		localZ
 		);
 
 		if (oldBlock == BlockType.Bedrock)
-			return false;
+		return false;
 
 		chunk.SetBlock(
-			localX,
-			worldY,
-			localZ,
-			type
+		localX,
+		worldY,
+		localZ,
+		type
 		);
 
 		ScheduleMesh(position);
 
 		if (localX == 0)
-			ScheduleMesh(position + new Vector2I(-1, 0));
+		ScheduleMesh(position + new Vector2I(-1, 0));
 
 		if (localX == GameConfig.ChunkSize - 1)
-			ScheduleMesh(position + new Vector2I(1, 0));
+		ScheduleMesh(position + new Vector2I(1, 0));
 
 		if (localZ == 0)
-			ScheduleMesh(position + new Vector2I(0, -1));
+		ScheduleMesh(position + new Vector2I(0, -1));
 
 		if (localZ == GameConfig.ChunkSize - 1)
-			ScheduleMesh(position + new Vector2I(0, 1));
+		ScheduleMesh(position + new Vector2I(0, 1));
 
 		return true;
 	}

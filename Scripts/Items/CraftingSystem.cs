@@ -28,128 +28,128 @@ public static class CraftingSystem
 	private static readonly List<CraftingRecipe> Recipes = new()
 	{
 		new CraftingRecipe(
-			new ItemType[,]
-			{
-				{ ItemType.Wood }
-			},
-			ItemType.Planks,
-			4
+		new ItemType[,]
+		{
+			{ ItemType.Wood }
+		},
+		ItemType.Planks,
+		4
 		),
 
 		new CraftingRecipe(
-			new ItemType[,]
-			{
-				{ ItemType.Planks },
-				{ ItemType.Planks }
-			},
-			ItemType.Stick,
-			4
+		new ItemType[,]
+		{
+			{ ItemType.Planks },
+			{ ItemType.Planks }
+		},
+		ItemType.Stick,
+		4
 		),
 
 		new CraftingRecipe(
-			new ItemType[,]
-			{
-				{ ItemType.Planks, ItemType.Planks },
-				{ ItemType.Planks, ItemType.Planks }
-			},
-			ItemType.CraftingTable
+		new ItemType[,]
+		{
+			{ ItemType.Planks, ItemType.Planks },
+			{ ItemType.Planks, ItemType.Planks }
+		},
+		ItemType.CraftingTable
 		),
 
 		new CraftingRecipe(
-			new ItemType[,]
-			{
-				{ ItemType.Stone, ItemType.Stone, ItemType.Stone },
-				{ ItemType.Stone, ItemType.None, ItemType.Stone },
-				{ ItemType.Stone, ItemType.Stone, ItemType.Stone }
-			},
-			ItemType.Furnace
+		new ItemType[,]
+		{
+			{ ItemType.Stone, ItemType.Stone, ItemType.Stone },
+			{ ItemType.Stone, ItemType.None, ItemType.Stone },
+			{ ItemType.Stone, ItemType.Stone, ItemType.Stone }
+		},
+		ItemType.Furnace
 		),
 
 		new CraftingRecipe(
-			new ItemType[,]
-			{
-				{ ItemType.Planks, ItemType.Planks, ItemType.Planks },
-				{ ItemType.None, ItemType.Stick, ItemType.None },
-				{ ItemType.None, ItemType.Stick, ItemType.None }
-			},
-			ItemType.WoodenPickaxe
+		new ItemType[,]
+		{
+			{ ItemType.Planks, ItemType.Planks, ItemType.Planks },
+			{ ItemType.None, ItemType.Stick, ItemType.None },
+			{ ItemType.None, ItemType.Stick, ItemType.None }
+		},
+		ItemType.WoodenPickaxe
 		),
 
 		new CraftingRecipe(
-			new ItemType[,]
-			{
-				{ ItemType.Stone, ItemType.Stone, ItemType.Stone },
-				{ ItemType.None, ItemType.Stick, ItemType.None },
-				{ ItemType.None, ItemType.Stick, ItemType.None }
-			},
-			ItemType.StonePickaxe
+		new ItemType[,]
+		{
+			{ ItemType.Stone, ItemType.Stone, ItemType.Stone },
+			{ ItemType.None, ItemType.Stick, ItemType.None },
+			{ ItemType.None, ItemType.Stick, ItemType.None }
+		},
+		ItemType.StonePickaxe
 		),
 
 		new CraftingRecipe(
-			new ItemType[,]
-			{
-				{ ItemType.IronIngot, ItemType.IronIngot, ItemType.IronIngot },
-				{ ItemType.None, ItemType.Stick, ItemType.None },
-				{ ItemType.None, ItemType.Stick, ItemType.None }
-			},
-			ItemType.IronPickaxe
+		new ItemType[,]
+		{
+			{ ItemType.IronIngot, ItemType.IronIngot, ItemType.IronIngot },
+			{ ItemType.None, ItemType.Stick, ItemType.None },
+			{ ItemType.None, ItemType.Stick, ItemType.None }
+		},
+		ItemType.IronPickaxe
 		),
 
 		new CraftingRecipe(
-			new ItemType[,]
-			{
-				{ ItemType.Planks },
-				{ ItemType.Planks },
-				{ ItemType.Stick }
-			},
-			ItemType.WoodenSword
+		new ItemType[,]
+		{
+			{ ItemType.Planks },
+			{ ItemType.Planks },
+			{ ItemType.Stick }
+		},
+		ItemType.WoodenSword
 		),
 
 		new CraftingRecipe(
-			new ItemType[,]
-			{
-				{ ItemType.Stone },
-				{ ItemType.Stone },
-				{ ItemType.Stick }
-			},
-			ItemType.StoneSword
+		new ItemType[,]
+		{
+			{ ItemType.Stone },
+			{ ItemType.Stone },
+			{ ItemType.Stick }
+		},
+		ItemType.StoneSword
 		),
 
 		new CraftingRecipe(
-			new ItemType[,]
-			{
-				{ ItemType.IronIngot },
-				{ ItemType.IronIngot },
-				{ ItemType.Stick }
-			},
-			ItemType.IronSword
+		new ItemType[,]
+		{
+			{ ItemType.IronIngot },
+			{ ItemType.IronIngot },
+			{ ItemType.Stick }
+		},
+		ItemType.IronSword
 		)
 	};
 
 	public static CraftingRecipe? FindRecipe(
-		ItemStack[] grid,
-		int width,
-		int height)
+	ItemStack[] grid,
+	int width,
+	int height)
 	{
 		if (grid.Length != width * height)
-			return null;
+		return null;
 
 		foreach (CraftingRecipe recipe in Recipes)
 		{
 			if (recipe.Width > width || recipe.Height > height)
-				continue;
+			continue;
 
 			for (int offsetY = 0; offsetY <= height - recipe.Height; offsetY++)
 			{
 				for (int offsetX = 0; offsetX <= width - recipe.Width; offsetX++)
 				{
 					if (Matches(
-						recipe,
-						grid,
-						width,
-						height,
-						offsetX,
-						offsetY))
+					recipe,
+					grid,
+					width,
+					height,
+					offsetX,
+					offsetY))
 					{
 						return recipe;
 					}
@@ -161,12 +161,12 @@ public static class CraftingSystem
 	}
 
 	private static bool Matches(
-		CraftingRecipe recipe,
-		ItemStack[] grid,
-		int gridWidth,
-		int gridHeight,
-		int offsetX,
-		int offsetY)
+	CraftingRecipe recipe,
+	ItemStack[] grid,
+	int gridWidth,
+	int gridHeight,
+	int offsetX,
+	int offsetY)
 	{
 		for (int y = 0; y < gridHeight; y++)
 		{
@@ -178,9 +178,9 @@ public static class CraftingSystem
 				ItemType expected = ItemType.None;
 
 				if (localX >= 0 &&
-					localY >= 0 &&
-					localX < recipe.Width &&
-					localY < recipe.Height)
+				localY >= 0 &&
+				localX < recipe.Width &&
+				localY < recipe.Height)
 				{
 					expected = recipe.Pattern[localY, localX];
 				}
@@ -188,7 +188,7 @@ public static class CraftingSystem
 				ItemType actual = grid[y * gridWidth + x].Item;
 
 				if (actual != expected)
-					return false;
+				return false;
 			}
 		}
 
@@ -196,15 +196,15 @@ public static class CraftingSystem
 	}
 
 	public static bool TryCraft(
-		Inventory inventory,
-		ItemStack[] grid,
-		int width,
-		int height)
+	Inventory inventory,
+	ItemStack[] grid,
+	int width,
+	int height)
 	{
 		CraftingRecipe? recipe = FindRecipe(grid, width, height);
 
 		if (recipe == null)
-			return false;
+		return false;
 
 		// Сначала проверяем возможность добавить результат.
 		// AddItem выполняется после расходования ингредиентов.
@@ -226,12 +226,12 @@ public static class CraftingSystem
 		foreach (ItemStack stack in grid)
 		{
 			if (stack.IsEmpty)
-				continue;
+			continue;
 
 			stack.Count--;
 
 			if (stack.Count <= 0)
-				stack.Clear();
+			stack.Clear();
 		}
 	}
 }

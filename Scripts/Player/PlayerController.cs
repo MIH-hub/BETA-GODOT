@@ -96,8 +96,8 @@ public partial class PlayerController : CharacterBody3D
 		for (int i = 0; i < 9; i++)
 		{
 			AddKeyAction(
-				$"hotbar_{i}",
-				(Key)((int)Key.Key1 + i)
+			$"hotbar_{i}",
+			(Key)((int)Key.Key1 + i)
 			);
 		}
 
@@ -111,48 +111,48 @@ public partial class PlayerController : CharacterBody3D
 	private static void AddKeyAction(string action, Key key)
 	{
 		if (!InputMap.HasAction(action))
-			InputMap.AddAction(action);
+		InputMap.AddAction(action);
 
 		foreach (InputEvent existing in InputMap.ActionGetEvents(action))
 		{
 			if (existing is InputEventKey existingKey &&
-				existingKey.PhysicalKeycode == key)
+			existingKey.PhysicalKeycode == key)
 			{
 				return;
 			}
 		}
 
 		InputMap.ActionAddEvent(
-			action,
-			new InputEventKey
-			{
-				PhysicalKeycode = key
-			}
+		action,
+		new InputEventKey
+		{
+			PhysicalKeycode = key
+		}
 		);
 	}
 
 	private static void AddMouseAction(
-		string action,
-		MouseButton button)
+	string action,
+	MouseButton button)
 	{
 		if (!InputMap.HasAction(action))
-			InputMap.AddAction(action);
+		InputMap.AddAction(action);
 
 		foreach (InputEvent existing in InputMap.ActionGetEvents(action))
 		{
 			if (existing is InputEventMouseButton existingMouse &&
-				existingMouse.ButtonIndex == button)
+			existingMouse.ButtonIndex == button)
 			{
 				return;
 			}
 		}
 
 		InputMap.ActionAddEvent(
-			action,
-			new InputEventMouseButton
-			{
-				ButtonIndex = button
-			}
+		action,
+		new InputEventMouseButton
+		{
+			ButtonIndex = button
+		}
 		);
 	}
 
@@ -192,7 +192,7 @@ public partial class PlayerController : CharacterBody3D
 		if (GameManager.Instance != null)
 		{
 			Model.SetCharacter(
-				(int)GameManager.Instance.SelectedCharacter
+			(int)GameManager.Instance.SelectedCharacter
 			);
 		}
 
@@ -257,7 +257,7 @@ public partial class PlayerController : CharacterBody3D
 	private void CreateInventory()
 	{
 		if (_inventoryInitialized)
-			return;
+		return;
 
 		Inventory = new Inventory
 		{
@@ -276,7 +276,7 @@ public partial class PlayerController : CharacterBody3D
 		InventoryUI = ui;
 
 		if (InventoryUI != null)
-			InventoryUI.Initialize(Inventory);
+		InventoryUI.Initialize(Inventory);
 	}
 
 	public void SetFurnaceUI(FurnaceUI ui)
@@ -296,12 +296,12 @@ public partial class PlayerController : CharacterBody3D
 	public override void _UnhandledInput(InputEvent @event)
 	{
 		if (@event is InputEventKey keyEvent &&
-			keyEvent.Pressed &&
-			!keyEvent.Echo &&
-			keyEvent.Keycode == Key.Escape)
+		keyEvent.Pressed &&
+		!keyEvent.Echo &&
+		keyEvent.Keycode == Key.Escape)
 		{
 			if (InventoryUI != null &&
-				InventoryUI.IsInventoryVisible)
+			InventoryUI.IsInventoryVisible)
 			{
 				InventoryUI.SetInventoryVisible(false);
 				return;
@@ -315,16 +315,16 @@ public partial class PlayerController : CharacterBody3D
 			}
 
 			if (Input.MouseMode == Input.MouseModeEnum.Captured)
-				Input.MouseMode = Input.MouseModeEnum.Visible;
+			Input.MouseMode = Input.MouseModeEnum.Visible;
 			else
-				Input.MouseMode = Input.MouseModeEnum.Captured;
+			Input.MouseMode = Input.MouseModeEnum.Captured;
 
 			return;
 		}
 
 		if (@event is InputEventMouseMotion mouseMotion &&
-			Input.MouseMode == Input.MouseModeEnum.Captured &&
-			_controlsEnabled)
+		Input.MouseMode == Input.MouseModeEnum.Captured &&
+		_controlsEnabled)
 		{
 			RotateCamera(mouseMotion.Relative);
 		}
@@ -333,7 +333,7 @@ public partial class PlayerController : CharacterBody3D
 	public override void _Process(double delta)
 	{
 		if (!_controlsEnabled)
-			return;
+		return;
 
 		HandleHotbarInput();
 		HandleInventoryInput();
@@ -345,24 +345,24 @@ public partial class PlayerController : CharacterBody3D
 	private void HandleHotbarInput()
 	{
 		if (Inventory == null)
-			return;
+		return;
 
 		for (int i = 0; i < 9; i++)
 		{
 			if (Input.IsActionJustPressed($"hotbar_{i}"))
-				Inventory.SelectHotbar(i);
+			Inventory.SelectHotbar(i);
 		}
 
 		if (Input.IsActionJustPressed("hotbar_wheel_up"))
 		{
 			Inventory.SelectHotbar(
-				(Inventory.SelectedHotbarSlot + 1) % 9
+			(Inventory.SelectedHotbarSlot + 1) % 9
 			);
 		}
 		else if (Input.IsActionJustPressed("hotbar_wheel_down"))
 		{
 			Inventory.SelectHotbar(
-				(Inventory.SelectedHotbarSlot + 8) % 9
+			(Inventory.SelectedHotbarSlot + 8) % 9
 			);
 		}
 	}
@@ -370,23 +370,23 @@ public partial class PlayerController : CharacterBody3D
 	private void HandleInventoryInput()
 	{
 		if (!Input.IsActionJustPressed("inventory"))
-			return;
+		return;
 
 		if (InventoryUI == null)
-			return;
+		return;
 
 		if (FurnaceUI != null && FurnaceUI.Visible)
-			return;
+		return;
 
 		InventoryUI.SetInventoryVisible(
-			!InventoryUI.IsInventoryVisible
+		!InventoryUI.IsInventoryVisible
 		);
 	}
 
 	private void HandleCameraInput()
 	{
 		if (Input.IsActionJustPressed("camera_toggle"))
-			ToggleCameraMode();
+		ToggleCameraMode();
 	}
 
 	private void RotateCamera(Vector2 motion)
@@ -396,15 +396,15 @@ public partial class PlayerController : CharacterBody3D
 		_cameraPitch -= motion.Y * MouseSensitivity;
 
 		_cameraPitch = Mathf.Clamp(
-			_cameraPitch,
-			-MaxCameraPitch,
-			MaxCameraPitch
+		_cameraPitch,
+		-MaxCameraPitch,
+		MaxCameraPitch
 		);
 
 		_cameraPivot.Rotation = new Vector3(
-			_cameraPitch,
-			0,
-			0
+		_cameraPitch,
+		0,
+		0
 		);
 	}
 
@@ -433,13 +433,13 @@ public partial class PlayerController : CharacterBody3D
 	public override void _PhysicsProcess(double delta)
 	{
 		if (!_controlsEnabled ||
-			Input.MouseMode != Input.MouseModeEnum.Captured ||
-			IsAnyWindowOpen())
+		Input.MouseMode != Input.MouseModeEnum.Captured ||
+		IsAnyWindowOpen())
 		{
 			Velocity = new Vector3(0, Velocity.Y, 0);
 
 			if (!IsOnFloor())
-				Velocity += Vector3.Down * Gravity * (float)delta;
+			Velocity += Vector3.Down * Gravity * (float)delta;
 
 			MoveAndSlide();
 			return;
@@ -453,55 +453,55 @@ public partial class PlayerController : CharacterBody3D
 		MoveAndSlide();
 
 		if (World != null)
-			World.SetFocusPosition(GlobalPosition);
+		World.SetFocusPosition(GlobalPosition);
 
 		if (Model != null)
 		{
 			Vector2 movement = new Vector2(
-				Velocity.X,
-				Velocity.Z
+			Velocity.X,
+			Velocity.Z
 			);
 
 			if (movement.LengthSquared() > 0.1f)
-				Model.AnimateWalk(dt * movement.Length());
+			Model.AnimateWalk(dt * movement.Length());
 			else
-				Model.StopAnimation();
+			Model.StopAnimation();
 		}
 	}
 
 	private bool IsAnyWindowOpen()
 	{
 		return
-			(InventoryUI != null &&
-			 InventoryUI.IsInventoryVisible) ||
-			(FurnaceUI != null &&
-			 FurnaceUI.Visible);
+		(InventoryUI != null &&
+		 InventoryUI.IsInventoryVisible) ||
+		(FurnaceUI != null &&
+		 FurnaceUI.Visible);
 	}
 
 	private void HandleMovement(float delta)
 	{
 		Vector2 input = Input.GetVector(
-			"move_left",
-			"move_right",
-			"move_forward",
-			"move_backward"
+		"move_left",
+		"move_right",
+		"move_forward",
+		"move_backward"
 		);
 
 		Vector3 direction =
-			Transform.Basis * new Vector3(input.X, 0, input.Y);
+		Transform.Basis * new Vector3(input.X, 0, input.Y);
 
 		direction.Y = 0;
 
 		if (direction.LengthSquared() > 0.001f)
-			direction = direction.Normalized();
+		direction = direction.Normalized();
 
 		bool sprinting = Input.IsActionPressed("sprint");
 		float speed = sprinting ? SprintSpeed : WalkSpeed;
 
 		Velocity = new Vector3(
-			direction.X * speed,
-			Velocity.Y,
-			direction.Z * speed
+		direction.X * speed,
+		Velocity.Y,
+		direction.Z * speed
 		);
 
 		if (!IsOnFloor())
@@ -511,17 +511,17 @@ public partial class PlayerController : CharacterBody3D
 		else if (Velocity.Y < 0)
 		{
 			Velocity = new Vector3(
-				Velocity.X,
-				0,
-				Velocity.Z
+			Velocity.X,
+			0,
+			Velocity.Z
 			);
 		}
 
 		if (IsOnFloor() && Input.IsActionJustPressed("jump"))
-			Velocity = new Vector3(Velocity.X, JumpVelocity, Velocity.Z);
+		Velocity = new Vector3(Velocity.X, JumpVelocity, Velocity.Z);
 
 		if (sprinting && input.LengthSquared() > 0.1f &&
-			GameManager.Instance != null)
+		GameManager.Instance != null)
 		{
 			GameManager.Instance.HungerTimer += delta * 2f;
 		}
@@ -536,7 +536,7 @@ public partial class PlayerController : CharacterBody3D
 		_attackCooldown -= delta;
 
 		if (_attackCooldown > 0)
-			return;
+		return;
 
 		if (Input.IsActionJustPressed("attack"))
 		{
@@ -547,7 +547,7 @@ public partial class PlayerController : CharacterBody3D
 		if (Input.IsActionJustPressed("place_block"))
 		{
 			if (!TryOpenStation())
-				PlaceSelectedBlock();
+			PlaceSelectedBlock();
 
 			_attackCooldown = 0.2f;
 		}
@@ -558,20 +558,20 @@ public partial class PlayerController : CharacterBody3D
 		hit = new Godot.Collections.Dictionary();
 
 		if (Camera == null)
-			return false;
+		return false;
 
 		Vector3 from = Camera.GlobalPosition;
 
 		Vector3 to =
-			from +
-			-Camera.GlobalTransform.Basis.Z * InteractionDistance;
+		from +
+		-Camera.GlobalTransform.Basis.Z * InteractionDistance;
 
 		var query = PhysicsRayQueryParameters3D.Create(from, to);
 
 		query.Exclude = new Godot.Collections.Array<Rid>
-{
-	GetRid()
-};
+		{
+			GetRid()
+		};
 
 
 		hit = GetWorld3D().DirectSpaceState.IntersectRay(query);
@@ -582,10 +582,10 @@ public partial class PlayerController : CharacterBody3D
 	private void Attack()
 	{
 		if (!TryGetRayHit(out var hit))
-			return;
+		return;
 
 		if (!hit.ContainsKey("collider"))
-			return;
+		return;
 
 		Node collider = hit["collider"].AsGodotObject() as Node;
 
@@ -596,7 +596,7 @@ public partial class PlayerController : CharacterBody3D
 		}
 
 		if (World == null)
-			return;
+		return;
 
 		Vector3 position = (Vector3)hit["position"];
 		Vector3 normal = (Vector3)hit["normal"];
@@ -604,30 +604,30 @@ public partial class PlayerController : CharacterBody3D
 		Vector3 blockPoint = position - normal * 0.02f;
 
 		Vector3I blockPosition = new(
-			Mathf.FloorToInt(blockPoint.X),
-			Mathf.FloorToInt(blockPoint.Y),
-			Mathf.FloorToInt(blockPoint.Z)
+		Mathf.FloorToInt(blockPoint.X),
+		Mathf.FloorToInt(blockPoint.Y),
+		Mathf.FloorToInt(blockPoint.Z)
 		);
 
 		BlockType block = World.GetBlock(
-			blockPosition.X,
-			blockPosition.Y,
-			blockPosition.Z
+		blockPosition.X,
+		blockPosition.Y,
+		blockPosition.Z
 		);
 
 		if (block == BlockType.Air || block == BlockType.Bedrock)
-			return;
+		return;
 
 		ItemType drop = ItemRegistry.FromBlock(block);
 
 		if (World.SetBlock(
-			blockPosition.X,
-			blockPosition.Y,
-			blockPosition.Z,
-			BlockType.Air))
+		blockPosition.X,
+		blockPosition.Y,
+		blockPosition.Z,
+		BlockType.Air))
 		{
 			if (drop != ItemType.None)
-				Inventory.AddItem(drop, 1);
+			Inventory.AddItem(drop, 1);
 
 			AudioManager.Instance?.PlayBlockBreak();
 		}
@@ -636,10 +636,10 @@ public partial class PlayerController : CharacterBody3D
 	private bool TryOpenStation()
 	{
 		if (World == null || Stations == null)
-			return false;
+		return false;
 
 		if (!TryGetRayHit(out var hit))
-			return false;
+		return false;
 
 		Vector3 position = (Vector3)hit["position"];
 		Vector3 normal = (Vector3)hit["normal"];
@@ -647,24 +647,24 @@ public partial class PlayerController : CharacterBody3D
 		Vector3 blockPoint = position - normal * 0.02f;
 
 		Vector3I blockPosition = new(
-			Mathf.FloorToInt(blockPoint.X),
-			Mathf.FloorToInt(blockPoint.Y),
-			Mathf.FloorToInt(blockPoint.Z)
+		Mathf.FloorToInt(blockPoint.X),
+		Mathf.FloorToInt(blockPoint.Y),
+		Mathf.FloorToInt(blockPoint.Z)
 		);
 
 		BlockType block = World.GetBlock(
-			blockPosition.X,
-			blockPosition.Y,
-			blockPosition.Z
+		blockPosition.X,
+		blockPosition.Y,
+		blockPosition.Z
 		);
 
 		if (block == BlockType.Furnace)
 		{
 			if (FurnaceUI == null)
-				return false;
+			return false;
 
 			FurnaceSystem furnace =
-				Stations.GetFurnace(blockPosition);
+			Stations.GetFurnace(blockPosition);
 
 			FurnaceUI.Initialize(furnace, Inventory);
 			FurnaceUI.Open();
@@ -675,7 +675,7 @@ public partial class PlayerController : CharacterBody3D
 		if (block == BlockType.CraftingTable)
 		{
 			if (InventoryUI == null)
-				return false;
+			return false;
 
 			InventoryUI.SetInventoryVisible(true);
 
@@ -688,18 +688,18 @@ public partial class PlayerController : CharacterBody3D
 	private void PlaceSelectedBlock()
 	{
 		if (World == null || Inventory == null)
-			return;
+		return;
 
 		ItemStack selected = Inventory.GetSelectedStack();
 
 		if (selected.IsEmpty ||
-			!ItemRegistry.IsPlaceable(selected.Item))
+		!ItemRegistry.IsPlaceable(selected.Item))
 		{
 			return;
 		}
 
 		if (!TryGetRayHit(out var hit))
-			return;
+		return;
 
 		Vector3 position = (Vector3)hit["position"];
 		Vector3 normal = (Vector3)hit["normal"];
@@ -707,38 +707,38 @@ public partial class PlayerController : CharacterBody3D
 		Vector3 target = position + normal * 0.51f;
 
 		Vector3I blockPosition = new(
-			Mathf.FloorToInt(target.X),
-			Mathf.FloorToInt(target.Y),
-			Mathf.FloorToInt(target.Z)
+		Mathf.FloorToInt(target.X),
+		Mathf.FloorToInt(target.Y),
+		Mathf.FloorToInt(target.Z)
 		);
 
 		if (World.GetBlock(
-			blockPosition.X,
-			blockPosition.Y,
-			blockPosition.Z) != BlockType.Air)
+		blockPosition.X,
+		blockPosition.Y,
+		blockPosition.Z) != BlockType.Air)
 		{
 			return;
 		}
 
 		Vector3 blockCenter = new(
-			blockPosition.X + 0.5f,
-			blockPosition.Y + 0.5f,
-			blockPosition.Z + 0.5f
+		blockPosition.X + 0.5f,
+		blockPosition.Y + 0.5f,
+		blockPosition.Z + 0.5f
 		);
 
 		if (blockCenter.DistanceTo(GlobalPosition) < 1.1f)
-			return;
+		return;
 
 		BlockType block = ItemRegistry.ToBlock(selected.Item);
 
 		if (block == BlockType.Air)
-			return;
+		return;
 
 		if (World.SetBlock(
-			blockPosition.X,
-			blockPosition.Y,
-			blockPosition.Z,
-			block))
+		blockPosition.X,
+		blockPosition.Y,
+		blockPosition.Z,
+		block))
 		{
 			Inventory.TryConsumeSelected(1);
 			AudioManager.Instance?.PlayBlockPlace();
@@ -754,7 +754,7 @@ public partial class PlayerController : CharacterBody3D
 		_controlsEnabled = enabled;
 
 		if (!enabled)
-			Velocity = Vector3.Zero;
+		Velocity = Vector3.Zero;
 	}
 
 	private void UpdateDebugLabel()

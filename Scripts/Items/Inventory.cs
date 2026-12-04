@@ -18,13 +18,13 @@ public partial class Inventory : Node
 	public Inventory()
 	{
 		for (int i = 0; i < SlotCount; i++)
-			_slots[i] = new ItemStack();
+		_slots[i] = new ItemStack();
 	}
 
 	public ItemStack GetSlot(int index)
 	{
 		if (index < 0 || index >= SlotCount)
-			return new ItemStack();
+		return new ItemStack();
 
 		return _slots[index];
 	}
@@ -37,7 +37,7 @@ public partial class Inventory : Node
 	public void SelectHotbar(int index)
 	{
 		if (index < 0 || index >= HotbarSize)
-			return;
+		return;
 
 		SelectedHotbarSlot = index;
 		Changed?.Invoke();
@@ -46,7 +46,7 @@ public partial class Inventory : Node
 	public bool AddItem(ItemType item, int amount = 1)
 	{
 		if (item == ItemType.None || amount <= 0)
-			return false;
+		return false;
 
 		int remaining = amount;
 
@@ -56,11 +56,11 @@ public partial class Inventory : Node
 			ItemStack stack = _slots[i];
 
 			if (stack.Item != item || stack.Count >= ItemStack.MaxStack)
-				continue;
+			continue;
 
 			int added = Math.Min(
-				ItemStack.MaxStack - stack.Count,
-				remaining
+			ItemStack.MaxStack - stack.Count,
+			remaining
 			);
 
 			stack.Count += added;
@@ -71,7 +71,7 @@ public partial class Inventory : Node
 		for (int i = 0; i < SlotCount && remaining > 0; i++)
 		{
 			if (!_slots[i].IsEmpty)
-				continue;
+			continue;
 
 			int added = Math.Min(ItemStack.MaxStack, remaining);
 
@@ -92,7 +92,7 @@ public partial class Inventory : Node
 		foreach (ItemStack stack in _slots)
 		{
 			if (stack.Item == item)
-				count += stack.Count;
+			count += stack.Count;
 		}
 
 		return count;
@@ -106,7 +106,7 @@ public partial class Inventory : Node
 	public bool RemoveItem(ItemType item, int amount = 1)
 	{
 		if (amount <= 0 || !HasItem(item, amount))
-			return false;
+		return false;
 
 		int remaining = amount;
 
@@ -115,7 +115,7 @@ public partial class Inventory : Node
 			ItemStack stack = _slots[i];
 
 			if (stack.Item != item)
-				continue;
+			continue;
 
 			int removed = Math.Min(stack.Count, remaining);
 
@@ -123,7 +123,7 @@ public partial class Inventory : Node
 			remaining -= removed;
 
 			if (stack.Count <= 0)
-				stack.Clear();
+			stack.Clear();
 		}
 
 		Changed?.Invoke();
@@ -133,17 +133,17 @@ public partial class Inventory : Node
 	public bool RemoveFromSlot(int index, int amount = 1)
 	{
 		if (index < 0 || index >= SlotCount || amount <= 0)
-			return false;
+		return false;
 
 		ItemStack stack = _slots[index];
 
 		if (stack.Count < amount)
-			return false;
+		return false;
 
 		stack.Count -= amount;
 
 		if (stack.Count <= 0)
-			stack.Clear();
+		stack.Clear();
 
 		Changed?.Invoke();
 		return true;

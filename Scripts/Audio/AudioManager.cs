@@ -37,7 +37,7 @@ public partial class AudioManager : Node
 	private AudioStream LoadSafe(string path)
 	{
 		if (_cache.TryGetValue(path, out AudioStream cached))
-			return cached;
+		return cached;
 
 		if (!ResourceLoader.Exists(path))
 		{
@@ -46,12 +46,12 @@ public partial class AudioManager : Node
 		}
 
 		AudioStream stream =
-			ResourceLoader.Load<AudioStream>(path);
+		ResourceLoader.Load<AudioStream>(path);
 
 		if (stream == null)
 		{
 			GD.PrintErr(
-				$"[AudioManager] Failed to load audio: {path}"
+			$"[AudioManager] Failed to load audio: {path}"
 			);
 
 			return null;
@@ -92,21 +92,21 @@ public partial class AudioManager : Node
 	}
 
 	public void PlayMobSound(
-		AudioStreamPlayer3D player,
-		string mobType,
-		string action)
+	AudioStreamPlayer3D player,
+	string mobType,
+	string action)
 	{
 		if (player == null)
-			return;
+		return;
 
 		int characterId =
-			(int)GameManager.Instance.SelectedCharacter;
+		(int)GameManager.Instance.SelectedCharacter;
 
 		string basePath =
-			$"res://audio/mobs/{characterId}/{mobType}_{action}";
+		$"res://audio/mobs/{characterId}/{mobType}_{action}";
 
 		AudioStream stream =
-			LoadSafe(basePath + ".ogg");
+		LoadSafe(basePath + ".ogg");
 
 		if (stream == null)
 		{
@@ -116,7 +116,7 @@ public partial class AudioManager : Node
 		if (stream == null)
 		{
 			GD.Print(
-				$"[AudioManager] Playing sound: {basePath}"
+			$"[AudioManager] Playing sound: {basePath}"
 			);
 
 			return;
@@ -134,6 +134,6 @@ public partial class AudioManager : Node
 	public override void _ExitTree()
 	{
 		if (Instance == this)
-			Instance = null;
+		Instance = null;
 	}
 }

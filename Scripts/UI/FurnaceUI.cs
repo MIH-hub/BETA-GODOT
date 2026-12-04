@@ -117,10 +117,10 @@ public partial class FurnaceUI : Control
 		ItemStack selected = _inventory.GetSelectedStack();
 
 		if (selected.IsEmpty)
-			return;
+		return;
 
 		if (_furnace.PutInput(selected.Item, 1))
-			_inventory.TryConsumeSelected(1);
+		_inventory.TryConsumeSelected(1);
 
 		Refresh();
 	}
@@ -130,10 +130,10 @@ public partial class FurnaceUI : Control
 		ItemStack selected = _inventory.GetSelectedStack();
 
 		if (selected.IsEmpty)
-			return;
+		return;
 
 		if (_furnace.PutFuel(selected.Item, 1))
-			_inventory.TryConsumeSelected(1);
+		_inventory.TryConsumeSelected(1);
 
 		Refresh();
 	}
@@ -147,16 +147,16 @@ public partial class FurnaceUI : Control
 	private void Refresh()
 	{
 		if (_furnace == null)
-			return;
+		return;
 
 		_inputLabel.Text =
-			$"Вход: {Format(_furnace.Input)}";
+		$"Вход: {Format(_furnace.Input)}";
 
 		_fuelLabel.Text =
-			$"Топливо: {Format(_furnace.Fuel)}";
+		$"Топливо: {Format(_furnace.Fuel)}";
 
 		_outputLabel.Text =
-			$"Выход: {Format(_furnace.Output)}";
+		$"Выход: {Format(_furnace.Output)}";
 
 		_progress.Value = _furnace.Progress;
 	}
@@ -164,13 +164,13 @@ public partial class FurnaceUI : Control
 	private static string Format(ItemStack stack)
 	{
 		return stack.IsEmpty
-			? "пусто"
-			: $"{ItemRegistry.GetName(stack.Item)} × {stack.Count}";
+		? "пусто"
+		: $"{ItemRegistry.GetName(stack.Item)} × {stack.Count}";
 	}
 
 	public override void _ExitTree()
 	{
 		if (_furnace != null)
-			_furnace.Changed -= Refresh;
+		_furnace.Changed -= Refresh;
 	}
 }

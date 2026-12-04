@@ -23,8 +23,8 @@ public partial class Chunk : Node3D
 	}
 
 	public void Initialize(
-		ChunkData data,
-		StandardMaterial3D material)
+	ChunkData data,
+	StandardMaterial3D material)
 	{
 		Data = data;
 		ChunkPosition = data.ChunkPosition;
@@ -32,9 +32,9 @@ public partial class Chunk : Node3D
 		_material = material;
 
 		Position = new Vector3(
-			ChunkPosition.X * GameConfig.ChunkSize,
-			0,
-			ChunkPosition.Y * GameConfig.ChunkSize
+		ChunkPosition.X * GameConfig.ChunkSize,
+		0,
+		ChunkPosition.Y * GameConfig.ChunkSize
 		);
 
 		EnsureNodes();
@@ -85,7 +85,7 @@ public partial class Chunk : Node3D
 	private void ApplyMesh()
 	{
 		if (Data == null)
-			return;
+		return;
 
 		ArrayMesh mesh = new();
 
@@ -96,23 +96,23 @@ public partial class Chunk : Node3D
 			arrays.Resize((int)Mesh.ArrayType.Max);
 
 			arrays[(int)Mesh.ArrayType.Vertex] =
-				Data.Vertices;
+			Data.Vertices;
 
 			arrays[(int)Mesh.ArrayType.Normal] =
-				Data.Normals;
+			Data.Normals;
 
 			arrays[(int)Mesh.ArrayType.TexUV] =
-				Data.UVs;
+			Data.UVs;
 
 			arrays[(int)Mesh.ArrayType.Color] =
-				Data.Colors;
+			Data.Colors;
 
 			arrays[(int)Mesh.ArrayType.Index] =
-				Data.Indices;
+			Data.Indices;
 
 			mesh.AddSurfaceFromArrays(
-				Mesh.PrimitiveType.Triangles,
-				arrays
+			Mesh.PrimitiveType.Triangles,
+			arrays
 			);
 
 			mesh.SurfaceSetMaterial(0, _material);

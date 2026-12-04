@@ -83,8 +83,8 @@ public static class ChunkMeshBuilder
 	};
 
 	public static void Build(
-		ChunkData chunk,
-		Dictionary<Vector2I, byte[]> neighbors)
+	ChunkData chunk,
+	Dictionary<Vector2I, byte[]> neighbors)
 	{
 		List<Vector3> vertices = new(4096);
 		List<Vector3> normals = new(4096);
@@ -103,10 +103,10 @@ public static class ChunkMeshBuilder
 					BlockType block = chunk.GetBlock(x, y, z);
 
 					if (block == BlockType.Air)
-						continue;
+					continue;
 
 					if (!BlockRegistry.IsSolid(block))
-						continue;
+					continue;
 
 					Color color = BlockRegistry.GetColor(block);
 
@@ -119,28 +119,28 @@ public static class ChunkMeshBuilder
 						int nz = z + direction.Z;
 
 						BlockType neighbor = GetNeighbor(
-							chunk,
-							neighbors,
-							nx,
-							ny,
-							nz
+						chunk,
+						neighbors,
+						nx,
+						ny,
+						nz
 						);
 
 						if (BlockRegistry.IsOpaque(neighbor))
-							continue;
+						continue;
 
 						Vector3[] corners = FaceCorners[face];
 
 						Vector3 normal = new(
-							direction.X,
-							direction.Y,
-							direction.Z
+						direction.X,
+						direction.Y,
+						direction.Z
 						);
 
 						for (int i = 0; i < 4; i++)
 						{
 							vertices.Add(
-								new Vector3(x, y, z) + corners[i]
+							new Vector3(x, y, z) + corners[i]
 							);
 
 							normals.Add(normal);
@@ -172,19 +172,19 @@ public static class ChunkMeshBuilder
 	}
 
 	private static BlockType GetNeighbor(
-		ChunkData chunk,
-		Dictionary<Vector2I, byte[]> neighbors,
-		int x,
-		int y,
-		int z)
+	ChunkData chunk,
+	Dictionary<Vector2I, byte[]> neighbors,
+	int x,
+	int y,
+	int z)
 	{
 		if (y < 0 || y >= GameConfig.WorldHeight)
-			return BlockType.Air;
+		return BlockType.Air;
 
 		if (x >= 0 &&
-			x < GameConfig.ChunkSize &&
-			z >= 0 &&
-			z < GameConfig.ChunkSize)
+		x < GameConfig.ChunkSize &&
+		z >= 0 &&
+		z < GameConfig.ChunkSize)
 		{
 			return chunk.GetBlock(x, y, z);
 		}
@@ -193,37 +193,37 @@ public static class ChunkMeshBuilder
 		int offsetZ = 0;
 
 		if (x < 0)
-			offsetX = -1;
+		offsetX = -1;
 		else if (x >= GameConfig.ChunkSize)
-			offsetX = 1;
+		offsetX = 1;
 
 		if (z < 0)
-			offsetZ = -1;
+		offsetZ = -1;
 		else if (z >= GameConfig.ChunkSize)
-			offsetZ = 1;
+		offsetZ = 1;
 
 		Vector2I neighborPosition = new(
-			chunk.ChunkPosition.X + offsetX,
-			chunk.ChunkPosition.Y + offsetZ
+		chunk.ChunkPosition.X + offsetX,
+		chunk.ChunkPosition.Y + offsetZ
 		);
 
 		if (!neighbors.TryGetValue(
-			neighborPosition,
-			out byte[] blocks))
+		neighborPosition,
+		out byte[] blocks))
 		{
 			return BlockType.Air;
 		}
 
 		int localX = (x + GameConfig.ChunkSize) %
-					 GameConfig.ChunkSize;
+		 GameConfig.ChunkSize;
 
 		int localZ = (z + GameConfig.ChunkSize) %
-					 GameConfig.ChunkSize;
+		 GameConfig.ChunkSize;
 
 		int index = GameConfig.GetBlockIndex(
-			localX,
-			y,
-			localZ
+		localX,
+		y,
+		localZ
 		);
 
 		return (BlockType)blocks[index];

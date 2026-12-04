@@ -28,7 +28,7 @@ public partial class HUD : Control
 		Name = "HUD";
 
 		SetAnchorsAndOffsetsPreset(
-			LayoutPreset.FullRect
+		LayoutPreset.FullRect
 		);
 
 		CreateStatusPanel();
@@ -101,19 +101,19 @@ public partial class HUD : Control
 		{
 			Text = "+",
 			HorizontalAlignment =
-				HorizontalAlignment.Center,
+			HorizontalAlignment.Center,
 
 			VerticalAlignment =
-				VerticalAlignment.Center
+			VerticalAlignment.Center
 		};
 
 		_crosshair.AddThemeFontSizeOverride(
-			"font_size",
-			28
+		"font_size",
+		28
 		);
 
 		_crosshair.SetAnchorsPreset(
-			LayoutPreset.Center
+		LayoutPreset.Center
 		);
 
 		_crosshair.Position = new Vector2(-12, -18);
@@ -131,7 +131,7 @@ public partial class HUD : Control
 		};
 
 		panel.SetAnchorsPreset(
-			LayoutPreset.TopRight
+		LayoutPreset.TopRight
 		);
 
 		panel.Position = new Vector2(-240, 20);
@@ -158,13 +158,13 @@ public partial class HUD : Control
 	private void ConnectSignals()
 	{
 		if (GameManager.Instance == null)
-			return;
+		return;
 
 		GameManager.Instance.HealthChanged +=
-			OnHealthChanged;
+		OnHealthChanged;
 
 		GameManager.Instance.HungerChanged +=
-			OnHungerChanged;
+		OnHungerChanged;
 	}
 
 	private void OnHealthChanged(int value)
@@ -172,8 +172,8 @@ public partial class HUD : Control
 		_healthBar.Value = value;
 
 		_healthLabel.Text =
-			$"Здоровье: {value} / " +
-			$"{GameConfig.PlayerMaxHealth}";
+		$"Здоровье: {value} / " +
+		$"{GameConfig.PlayerMaxHealth}";
 	}
 
 	private void OnHungerChanged(int value)
@@ -181,14 +181,14 @@ public partial class HUD : Control
 		_hungerBar.Value = value;
 
 		_hungerLabel.Text =
-			$"Голод: {value} / " +
-			$"{GameConfig.PlayerMaxHunger}";
+		$"Голод: {value} / " +
+		$"{GameConfig.PlayerMaxHunger}";
 	}
 
 	private void UpdateValues()
 	{
 		if (GameManager.Instance == null)
-			return;
+		return;
 
 		OnHealthChanged(GameManager.Instance.Health);
 
@@ -198,18 +198,18 @@ public partial class HUD : Control
 	public override void _Process(double delta)
 	{
 		if (_player == null)
-			return;
+		return;
 
 		Vector3 position = _player.GlobalPosition;
 
 		_coordinatesLabel.Text =
-			$"X: {Mathf.FloorToInt(position.X)} " +
-			$"Y: {Mathf.FloorToInt(position.Y)} " +
-			$"Z: {Mathf.FloorToInt(position.Z)}";
+		$"X: {Mathf.FloorToInt(position.X)} " +
+		$"Y: {Mathf.FloorToInt(position.Y)} " +
+		$"Z: {Mathf.FloorToInt(position.Z)}";
 
 		_cameraLabel.Text = _player._thirdPerson
-			? "Камера: Third Person"
-			: "Камера: First Person";
+		? "Камера: Third Person"
+		: "Камера: First Person";
 	}
 
 	public override void _ExitTree()
@@ -217,10 +217,10 @@ public partial class HUD : Control
 		if (GameManager.Instance != null)
 		{
 			GameManager.Instance.HealthChanged -=
-				OnHealthChanged;
+			OnHealthChanged;
 
 			GameManager.Instance.HungerChanged -=
-				OnHungerChanged;
+			OnHungerChanged;
 		}
 	}
 }

@@ -75,53 +75,53 @@ public partial class PassiveMob : CharacterBody3D
 		};
 
 		AddCube(
-			new Vector3(0, 0.7f, 0),
-			new Vector3(0.9f, 0.7f, 1.2f),
-			bodyColor
+		new Vector3(0, 0.7f, 0),
+		new Vector3(0.9f, 0.7f, 1.2f),
+		bodyColor
 		);
 
 		_head = AddCube(
-			new Vector3(0, 1.15f, -0.65f),
-			new Vector3(0.65f, 0.65f, 0.65f),
-			bodyColor
+		new Vector3(0, 1.15f, -0.65f),
+		new Vector3(0.65f, 0.65f, 0.65f),
+		bodyColor
 		);
 
 		AddCube(
-			new Vector3(-0.25f, 0.28f, -0.35f),
-			new Vector3(0.2f, 0.55f, 0.2f),
-			bodyColor
+		new Vector3(-0.25f, 0.28f, -0.35f),
+		new Vector3(0.2f, 0.55f, 0.2f),
+		bodyColor
 		);
 
 		AddCube(
-			new Vector3(0.25f, 0.28f, -0.35f),
-			new Vector3(0.2f, 0.55f, 0.2f),
-			bodyColor
+		new Vector3(0.25f, 0.28f, -0.35f),
+		new Vector3(0.2f, 0.55f, 0.2f),
+		bodyColor
 		);
 
 		AddCube(
-			new Vector3(-0.25f, 0.28f, 0.35f),
-			new Vector3(0.2f, 0.55f, 0.2f),
-			bodyColor
+		new Vector3(-0.25f, 0.28f, 0.35f),
+		new Vector3(0.2f, 0.55f, 0.2f),
+		bodyColor
 		);
 
 		AddCube(
-			new Vector3(0.25f, 0.28f, 0.35f),
-			new Vector3(0.2f, 0.55f, 0.2f),
-			bodyColor
+		new Vector3(0.25f, 0.28f, 0.35f),
+		new Vector3(0.2f, 0.55f, 0.2f),
+		bodyColor
 		);
 
 		if (MobType == "cow")
 		{
 			AddCube(
-				new Vector3(-0.36f, 1.4f, -0.65f),
-				new Vector3(0.12f, 0.28f, 0.12f),
-				Colors.White
+			new Vector3(-0.36f, 1.4f, -0.65f),
+			new Vector3(0.12f, 0.28f, 0.12f),
+			Colors.White
 			);
 
 			AddCube(
-				new Vector3(0.36f, 1.4f, -0.65f),
-				new Vector3(0.12f, 0.28f, 0.12f),
-				Colors.White
+			new Vector3(0.36f, 1.4f, -0.65f),
+			new Vector3(0.12f, 0.28f, 0.12f),
+			Colors.White
 			);
 		}
 
@@ -132,18 +132,18 @@ public partial class PassiveMob : CharacterBody3D
 				float x = (i - 2) * 0.18f;
 
 				AddCube(
-					new Vector3(x, 1.05f, 0),
-					new Vector3(0.3f, 0.3f, 0.3f),
-					new Color(0.95f, 0.94f, 0.9f)
+				new Vector3(x, 1.05f, 0),
+				new Vector3(0.3f, 0.3f, 0.3f),
+				new Color(0.95f, 0.94f, 0.9f)
 				);
 			}
 		}
 	}
 
 	private MeshInstance3D AddCube(
-		Vector3 position,
-		Vector3 size,
-		Color color)
+	Vector3 position,
+	Vector3 size,
+	Color color)
 	{
 		var mesh = new MeshInstance3D
 		{
@@ -164,9 +164,9 @@ public partial class PassiveMob : CharacterBody3D
 		float dt = (float)delta;
 
 		if (!IsOnFloor())
-			Velocity += Vector3.Down * Gravity * dt;
+		Velocity += Vector3.Down * Gravity * dt;
 		else if (Velocity.Y < 0)
-			Velocity = new Vector3(Velocity.X, 0, Velocity.Z);
+		Velocity = new Vector3(Velocity.X, 0, Velocity.Z);
 
 		if (_knockbackTimer > 0)
 		{
@@ -177,21 +177,21 @@ public partial class PassiveMob : CharacterBody3D
 			_wanderTimer -= dt;
 
 			if (_wanderTimer <= 0)
-				ChooseDirection();
+			ChooseDirection();
 
 			Vector3 horizontal = _targetDirection * MoveSpeed;
 
 			Velocity = new Vector3(
-				horizontal.X,
-				Velocity.Y,
-				horizontal.Z
+			horizontal.X,
+			Velocity.Y,
+			horizontal.Z
 			);
 
 			if (_targetDirection.LengthSquared() > 0.01f)
 			{
 				float angle = Mathf.Atan2(
-					_targetDirection.X,
-					_targetDirection.Z
+				_targetDirection.X,
+				_targetDirection.Z
 				);
 
 				_model.Rotation = new Vector3(0, angle, 0);
@@ -199,7 +199,7 @@ public partial class PassiveMob : CharacterBody3D
 
 			// Простая реакция на препятствие.
 			if (IsOnFloor() && IsCollidingWithObstacle())
-				Velocity = new Vector3(Velocity.X, 5f, Velocity.Z);
+			Velocity = new Vector3(Velocity.X, 5f, Velocity.Z);
 		}
 
 		MoveAndSlide();
@@ -220,7 +220,7 @@ public partial class PassiveMob : CharacterBody3D
 			KinematicCollision3D collision = GetSlideCollision(i);
 
 			if (Mathf.Abs(collision.GetNormal().Y) < 0.5f)
-				return true;
+			return true;
 		}
 
 		return false;
@@ -233,19 +233,19 @@ public partial class PassiveMob : CharacterBody3D
 		float angle = _random.RandfRange(0, Mathf.Tau);
 
 		_targetDirection = new Vector3(
-			Mathf.Cos(angle),
-			0,
-			Mathf.Sin(angle)
+		Mathf.Cos(angle),
+		0,
+		Mathf.Sin(angle)
 		);
 
 		if (_random.Randf() < 0.25f)
-			_targetDirection = Vector3.Zero;
+		_targetDirection = Vector3.Zero;
 	}
 
 	public void TakeDamage(int damage, Vector3 attackerPosition)
 	{
 		if (Health <= 0)
-			return;
+		return;
 
 		Health -= damage;
 
@@ -253,7 +253,7 @@ public partial class PassiveMob : CharacterBody3D
 		knockback.Y = 0;
 
 		if (knockback.LengthSquared() > 0.001f)
-			knockback = knockback.Normalized();
+		knockback = knockback.Normalized();
 
 		Velocity = knockback * 5f + Vector3.Up * 2f;
 		_knockbackTimer = 0.3f;
@@ -261,7 +261,7 @@ public partial class PassiveMob : CharacterBody3D
 		PlaySound("hurt");
 
 		if (Health <= 0)
-			Die();
+		Die();
 	}
 
 	private void Die()
@@ -289,14 +289,14 @@ public partial class PassiveMob : CharacterBody3D
 	private void PlaySound(string action)
 	{
 		if (_audio == null || !IsInstanceValid(_audio))
-			return;
+		return;
 
 		string character = GameManager.Instance != null
-			? ((int)GameManager.Instance.SelectedCharacter).ToString()
-			: "0";
+		? ((int)GameManager.Instance.SelectedCharacter).ToString()
+		: "0";
 
 		string basePath =
-			$"res://audio/mobs/{character}/{MobType}_{action}";
+		$"res://audio/mobs/{character}/{MobType}_{action}";
 
 		string[] extensions = { ".ogg", ".wav" };
 
@@ -305,7 +305,7 @@ public partial class PassiveMob : CharacterBody3D
 			string path = basePath + extension;
 
 			if (!ResourceLoader.Exists(path))
-				continue;
+			continue;
 
 			_audio.Stream = GD.Load<AudioStream>(path);
 			_audio.Play();

@@ -12,7 +12,7 @@ public partial class StationManager : Node
 	public FurnaceSystem GetFurnace(Vector3I position)
 	{
 		if (_furnaces.TryGetValue(position, out FurnaceSystem? existing))
-			return existing;
+		return existing;
 
 		var furnace = new FurnaceSystem();
 

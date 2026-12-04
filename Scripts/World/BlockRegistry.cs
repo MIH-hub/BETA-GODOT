@@ -20,12 +20,12 @@ public static class BlockRegistry
 		public float Hardness;
 
 		public BlockDefinition(
-			string name,
-			Color color,
-			bool solid,
-			bool transparent,
-			bool breakable,
-			float hardness)
+		string name,
+		Color color,
+		bool solid,
+		bool transparent,
+		bool breakable,
+		float hardness)
 		{
 			Name = name;
 			Color = color;
@@ -78,7 +78,7 @@ public static class BlockRegistry
 		int index = (int)type;
 
 		if (index < 0 || index >= Definitions.Length)
-			return Definitions[0];
+		return Definitions[0];
 
 		return Definitions[index];
 	}
@@ -96,7 +96,7 @@ public static class BlockRegistry
 	public static bool IsOpaque(BlockType type)
 	{
 		return type != BlockType.Air &&
-			   !Get(type).IsTransparent;
+		   !Get(type).IsTransparent;
 	}
 
 	public static Color GetColor(BlockType type)
