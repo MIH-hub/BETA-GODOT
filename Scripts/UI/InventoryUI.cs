@@ -194,12 +194,12 @@ public partial class InventoryUI : Control
 	private void SelectInventorySlot(int index)
 	{
 		if (_inventory == null)
-			return;
+		return;
 
 		// Для простоты клик по слоту выбирает его,
 		// если он находится в хотбаре.
 		if (index < Inventory.HotbarSize)
-			_inventory.SelectHotbar(index);
+		_inventory.SelectHotbar(index);
 
 		Refresh();
 	}
@@ -207,26 +207,26 @@ public partial class InventoryUI : Control
 	private void PutSelectedItemIntoCraft(int index)
 	{
 		if (_inventory == null)
-			return;
+		return;
 
 		ItemStack selected = _inventory.GetSelectedStack();
 
 		if (selected.IsEmpty)
-			return;
+		return;
 
 		ItemStack target = _craftGrid[index];
 
 		if (!target.IsEmpty && target.Item != selected.Item)
-			return;
+		return;
 
 		if (!target.IsEmpty && target.Count >= ItemStack.MaxStack)
-			return;
+		return;
 
 		if (!_inventory.TryConsumeSelected(1))
-			return;
+		return;
 
 		if (target.IsEmpty)
-			target.Item = selected.Item;
+		target.Item = selected.Item;
 
 		target.Count++;
 
@@ -236,12 +236,12 @@ public partial class InventoryUI : Control
 	private void Craft()
 	{
 		if (_inventory == null)
-			return;
+		return;
 
 		CraftingRecipe? recipe = CraftingSystem.FindRecipe(
-			_craftGrid,
-			2,
-			2
+		_craftGrid,
+		2,
+		2
 		);
 
 		if (recipe == null)
@@ -260,18 +260,18 @@ public partial class InventoryUI : Control
 		foreach (ItemStack stack in _craftGrid)
 		{
 			if (stack.IsEmpty)
-				continue;
+			continue;
 
 			stack.Count--;
 
 			if (stack.Count <= 0)
-				stack.Clear();
+			stack.Clear();
 		}
 
 		_inventory.AddItem(recipe.Result, recipe.ResultCount);
 
 		_resultLabel.Text =
-			$"Создано: {ItemRegistry.GetName(recipe.Result)}";
+		$"Создано: {ItemRegistry.GetName(recipe.Result)}";
 
 		Refresh();
 	}
@@ -285,9 +285,9 @@ public partial class InventoryUI : Control
 			ItemStack stack = _inventory.GetSlot(i);
 
 			if (stack.IsEmpty)
-				available += ItemStack.MaxStack;
+			available += ItemStack.MaxStack;
 			else if (stack.Item == item)
-				available += ItemStack.MaxStack - stack.Count;
+			available += ItemStack.MaxStack - stack.Count;
 		}
 
 		return available >= count;
@@ -299,8 +299,8 @@ public partial class InventoryUI : Control
 		_window.Visible = visible;
 
 		Input.MouseMode = visible
-			? Input.MouseModeEnum.Visible
-			: Input.MouseModeEnum.Captured;
+		? Input.MouseModeEnum.Visible
+		: Input.MouseModeEnum.Captured;
 
 		Refresh();
 	}
@@ -310,16 +310,16 @@ public partial class InventoryUI : Control
 	public override void _ExitTree()
 	{
 		if (_inventory != null)
-			_inventory.Changed -= Refresh;
+		_inventory.Changed -= Refresh;
 	}
 
 	private void Refresh()
 	{
 		if (_inventory == null || !IsInstanceValid(_inventory))
-			return;
+		return;
 
 		if (_isUpdating)
-			return;
+		return;
 
 		_isUpdating = true;
 
@@ -329,15 +329,15 @@ public partial class InventoryUI : Control
 
 			_hotbarButtons[i].Text = FormatStack(stack);
 			_hotbarButtons[i].Modulate =
-				i == _inventory.SelectedHotbarSlot
-					? new Color(1f, 0.9f, 0.5f)
-					: Colors.White;
+			i == _inventory.SelectedHotbarSlot
+			? new Color(1f, 0.9f, 0.5f)
+			: Colors.White;
 		}
 
 		for (int i = 0; i < 36; i++)
 		{
 			_inventoryButtons[i].Text =
-				FormatStack(_inventory.GetSlot(i));
+			FormatStack(_inventory.GetSlot(i));
 		}
 
 		for (int i = 0; i < 4; i++)
@@ -351,7 +351,7 @@ public partial class InventoryUI : Control
 	private static string FormatStack(ItemStack stack)
 	{
 		if (stack.IsEmpty)
-			return "";
+		return "";
 
 		return $"{ItemRegistry.GetName(stack.Item)}\n{stack.Count}";
 	}

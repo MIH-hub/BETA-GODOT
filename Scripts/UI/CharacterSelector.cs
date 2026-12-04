@@ -20,7 +20,7 @@ public partial class CharacterSelector : VBoxContainer
 	{
 		"Виндяй 32",
 		"Виктор Реактор",
-        "Пухляш"
+		        "Пухляш"
 	};
 
 	public override void _Ready()
@@ -40,7 +40,7 @@ public partial class CharacterSelector : VBoxContainer
 		{
 			Text = "ПРЕДПРОСМОТР ПЕРСОНАЖА",
 			HorizontalAlignment =
-				HorizontalAlignment.Center
+			HorizontalAlignment.Center
 		};
 
 		AddChild(previewTitle);
@@ -57,7 +57,7 @@ public partial class CharacterSelector : VBoxContainer
 		{
 			Size = new Vector2I(560, 520),
 			RenderTargetUpdateMode =
-				SubViewport.UpdateMode.Always,
+			SubViewport.UpdateMode.Always,
 			OwnWorld3D = true
 		};
 
@@ -86,8 +86,8 @@ public partial class CharacterSelector : VBoxContainer
 		};
 
 		camera.LookAt(
-			new Vector3(0, 1.0f, 0),
-			Vector3.Up
+		new Vector3(0, 1.0f, 0),
+		Vector3.Up
 		);
 
 		previewRoot.AddChild(camera);
@@ -106,13 +106,13 @@ public partial class CharacterSelector : VBoxContainer
 		environment.Environment = new Godot.Environment
 		{
 			BackgroundMode =
-				Godot.Environment.BGMode.Color,
+			Godot.Environment.BGMode.Color,
 
 			BackgroundColor =
-				new Color("#263448"),
+			new Color("#263448"),
 
 			AmbientLightSource =
-				Godot.Environment.AmbientSource.Color,
+			Godot.Environment.AmbientSource.Color,
 
 			AmbientLightColor = Colors.White,
 
@@ -128,7 +128,7 @@ public partial class CharacterSelector : VBoxContainer
 		{
 			Text = "ВЫБЕРИ ПЕРСОНАЖА",
 			HorizontalAlignment =
-				HorizontalAlignment.Center
+			HorizontalAlignment.Center
 		};
 
 		AddChild(chooseLabel);
@@ -155,7 +155,7 @@ public partial class CharacterSelector : VBoxContainer
 		{
 			Text = "",
 			HorizontalAlignment =
-				HorizontalAlignment.Center
+			HorizontalAlignment.Center
 		};
 
 		AddChild(_selectedLabel);
@@ -164,7 +164,7 @@ public partial class CharacterSelector : VBoxContainer
 	public void SelectCharacter(int id)
 	{
 		if (id < 0 || id >= _names.Length)
-			return;
+		return;
 
 		_selectedCharacter = id;
 
@@ -176,11 +176,11 @@ public partial class CharacterSelector : VBoxContainer
 		if (_selectedLabel != null)
 		{
 			_selectedLabel.Text =
-				$"Выбран: {_names[id]}";
+			$"Выбран: {_names[id]}";
 		}
 
 		GameManager.Instance?.SelectCharacter(
-			(GameManager.CharacterId)id
+		(GameManager.CharacterId)id
 		);
 
 		CharacterSelected?.Invoke(id);

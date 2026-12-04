@@ -60,7 +60,7 @@ public partial class Main : Node3D
 	public override void _ExitTree()
 	{
 		if (Instance == this)
-			Instance = null!;
+		Instance = null!;
 	}
 
 	// ---------------------------------------------------------
@@ -89,7 +89,7 @@ public partial class Main : Node3D
 	private void CreateAudioManager()
 	{
 		if (AudioManager.Instance != null)
-			return;
+		return;
 
 		var audio = new AudioManager
 		{
@@ -169,10 +169,10 @@ public partial class Main : Node3D
 	}
 
 	private void OnStartGameRequested(
-		GameManager.CharacterId character)
+	GameManager.CharacterId character)
 	{
 		if (_gameCreated)
-			return;
+		return;
 
 		Game.SelectCharacter(character);
 		Game.StartGame();
@@ -264,7 +264,7 @@ public partial class Main : Node3D
 
 		_gameUI.AddChild(FurnaceUI);
 		InventoryUI.Visible = false;
-FurnaceUI.Visible = false;
+		FurnaceUI.Visible = false;
 
 
 		// Передаём интерфейсы игроку.
@@ -274,7 +274,7 @@ FurnaceUI.Visible = false;
 		// HUD получает ссылки на игрока и менеджер игры,
 		// если в его реализации предусмотрены такие методы.
 		if (HUD.HasMethod("SetPlayer"))
-			HUD.Call("SetPlayer", Player);
+		HUD.Call("SetPlayer", Player);
 	}
 
 	// ---------------------------------------------------------
@@ -316,10 +316,10 @@ FurnaceUI.Visible = false;
 	public override void _Process(double delta)
 	{
 		if (!_gameCreated)
-			return;
+		return;
 
 		if (World != null && Player != null)
-			World.SetFocusPosition(Player.GlobalPosition);
+		World.SetFocusPosition(Player.GlobalPosition);
 	}
 
 	// ---------------------------------------------------------
@@ -329,7 +329,7 @@ FurnaceUI.Visible = false;
 	public void PauseGame()
 	{
 		if (!_gameCreated)
-			return;
+		return;
 
 		Game.SetPaused(true);
 
@@ -341,7 +341,7 @@ FurnaceUI.Visible = false;
 	public void ResumeGame()
 	{
 		if (!_gameCreated)
-			return;
+		return;
 
 		Game.SetPaused(false);
 

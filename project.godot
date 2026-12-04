@@ -15,7 +15,6 @@ run/main_scene="uid://dlfrq3qqvw7t0"
 
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
-Main="*res://Main.cs"
 
 [autoload]
 

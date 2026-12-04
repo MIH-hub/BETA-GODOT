@@ -70,32 +70,32 @@ public sealed class TerrainGenerator
 			for (int z = 0; z < GameConfig.ChunkSize; z++)
 			{
 				int worldX =
-					position.X * GameConfig.ChunkSize + x;
+				position.X * GameConfig.ChunkSize + x;
 
 				int worldZ =
-					position.Y * GameConfig.ChunkSize + z;
+				position.Y * GameConfig.ChunkSize + z;
 
 				float baseNoise =
-					_terrainNoise.GetNoise2D(worldX, worldZ);
+				_terrainNoise.GetNoise2D(worldX, worldZ);
 
 				float detail =
-					_detailNoise.GetNoise2D(worldX, worldZ);
+				_detailNoise.GetNoise2D(worldX, worldZ);
 
 				float ore =
-					_oreNoise.GetNoise2D(worldX, worldZ);
+				_oreNoise.GetNoise2D(worldX, worldZ);
 
 				float tree =
-					_treeNoise.GetNoise2D(worldX, worldZ);
+				_treeNoise.GetNoise2D(worldX, worldZ);
 
 				int height =
-					GameConfig.BaseTerrainHeight +
-					Mathf.RoundToInt(baseNoise * 25.0f) +
-					Mathf.RoundToInt(detail * 5.0f);
+				GameConfig.BaseTerrainHeight +
+				Mathf.RoundToInt(baseNoise * 25.0f) +
+				Mathf.RoundToInt(detail * 5.0f);
 
 				inputs.Heights[x, z] = Mathf.Clamp(
-					height,
-					4,
-					GameConfig.WorldHeight - 10
+				height,
+				4,
+				GameConfig.WorldHeight - 10
 				);
 
 				inputs.OreNoise[x, z] = ore;
@@ -111,8 +111,8 @@ public sealed class TerrainGenerator
 	// Он не обращается к Godot Object или Resource.
 
 	public static ChunkData GenerateChunk(
-		Vector2I position,
-		TerrainInputs inputs)
+	Vector2I position,
+	TerrainInputs inputs)
 	{
 		ChunkData chunk = new(position);
 
@@ -148,11 +148,11 @@ public sealed class TerrainGenerator
 					if (block == BlockType.Stone)
 					{
 						float depthFactor =
-							1.0f - y / (float)GameConfig.WorldHeight;
+						1.0f - y / (float)GameConfig.WorldHeight;
 
 						float value =
-							oreNoise +
-							MathF.Sin(y * 0.37f) * 0.18f;
+						oreNoise +
+						MathF.Sin(y * 0.37f) * 0.18f;
 
 						if (y < 18 && value > 0.67f)
 						{
@@ -183,28 +183,28 @@ public sealed class TerrainGenerator
 	}
 
 	private static void GenerateTrees(
-		ChunkData chunk,
-		TerrainInputs inputs)
+	ChunkData chunk,
+	TerrainInputs inputs)
 	{
 		for (int x = 2; x < GameConfig.ChunkSize - 2; x++)
 		{
 			for (int z = 2; z < GameConfig.ChunkSize - 2; z++)
 			{
 				if (!inputs.TreePositions[x, z])
-					continue;
+				continue;
 
 				int groundY = inputs.Heights[x, z];
 
 				if (groundY + 7 >= GameConfig.WorldHeight)
-					continue;
+				continue;
 
 				for (int i = 1; i <= 4; i++)
 				{
 					chunk.SetBlock(
-						x,
-						groundY + i,
-						z,
-						BlockType.Wood
+					x,
+					groundY + i,
+					z,
+					BlockType.Wood
 					);
 				}
 
@@ -215,25 +215,25 @@ public sealed class TerrainGenerator
 						for (int ly = 3; ly <= 5; ly++)
 						{
 							if (Math.Abs(lx) == 2 &&
-								Math.Abs(lz) == 2 &&
-								ly == 3)
-								continue;
+							Math.Abs(lz) == 2 &&
+							ly == 3)
+							continue;
 
 							int leafY = groundY + ly;
 
 							if (leafY >= GameConfig.WorldHeight)
-								continue;
+							continue;
 
 							if (chunk.GetBlock(
-								x + lx,
-								leafY,
-								z + lz) == BlockType.Air)
+							x + lx,
+							leafY,
+							z + lz) == BlockType.Air)
 							{
 								chunk.SetBlock(
-									x + lx,
-									leafY,
-									z + lz,
-									BlockType.Leaves
+								x + lx,
+								leafY,
+								z + lz,
+								BlockType.Leaves
 								);
 							}
 						}

@@ -1,19 +1,45 @@
-
-using Godot;
 using System;
+using Godot;
 
 namespace MinecraftClone.InventorySystem;
 
+/// <summary>
+/// Инвентарь игрока: 36 слотов, из них первые 9 — хотбар.
+/// </summary>
 public partial class Inventory : Node
 {
+	#region Константы
+
 	public const int SlotCount = 36;
 	public const int HotbarSize = 9;
 
+	/// <summary>
+	/// Общий «пустой» экземпляр для выхода за границы массива.
+	/// Позволяет избежать лишних аллокаций в горячих путях (UI, дроп).
+	/// </summary>
+	private static readonly ItemStack EmptyStack = new();
+
+	#endregion
+
+	#region Поля
+
 	private readonly ItemStack[] _slots = new ItemStack[SlotCount];
+
+	#endregion
+
+	#region Свойства
 
 	public int SelectedHotbarSlot { get; private set; }
 
+	#endregion
+
+	#region Сигналы / События
+
 	public event Action? Changed;
+
+	#endregion
+
+	#region Методы жизненного цикла
 
 	public Inventory()
 	{
@@ -21,10 +47,14 @@ public partial class Inventory : Node
 			_slots[i] = new ItemStack();
 	}
 
+	#endregion
+
+	#region Пользовательские методы
+
 	public ItemStack GetSlot(int index)
 	{
 		if (index < 0 || index >= SlotCount)
-			return new ItemStack();
+			return EmptyStack;
 
 		return _slots[index];
 	}
@@ -41,6 +71,33 @@ public partial class Inventory : Node
 
 		SelectedHotbarSlot = index;
 		Changed?.Invoke();
+	}
+
+	/// <summary>
+	/// Быстрая проверка, есть ли место для добавления amount штук item.
+	/// Не изменяет состояние инвентаря и не выделяет память.
+	/// </summary>
+	public bool CanAdd(ItemType item, int amount)
+	{
+		if (item == ItemType.None || amount <= 0)
+			return false;
+
+		int availableSpace = 0;
+
+		for (int i = 0; i < SlotCount; i++)
+		{
+			ItemStack stack = _slots[i];
+
+			if (stack.IsEmpty)
+				availableSpace += ItemStack.MaxStack;
+			else if (stack.Item == item)
+				availableSpace += ItemStack.MaxStack - stack.Count;
+
+			if (availableSpace >= amount)
+				return true;
+		}
+
+		return false;
 	}
 
 	public bool AddItem(ItemType item, int amount = 1)
@@ -81,7 +138,10 @@ public partial class Inventory : Node
 			remaining -= added;
 		}
 
-		Changed?.Invoke();
+		// Сигналим только если что-то реально изменилось.
+		if (remaining != amount)
+			Changed?.Invoke();
+
 		return remaining == 0;
 	}
 
@@ -161,4 +221,6 @@ public partial class Inventory : Node
 		AddItem(ItemType.Stone, 16);
 		AddItem(ItemType.Coal, 8);
 	}
+
+	#endregion
 }

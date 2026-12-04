@@ -39,10 +39,10 @@ public partial class PlayerModel : Node3D
 	}
 
 	private MeshInstance3D CreateCube(
-		string name,
-		Vector3 position,
-		Vector3 size,
-		Material material)
+	string name,
+	Vector3 position,
+	Vector3 size,
+	Material material)
 	{
 		MeshInstance3D mesh = new()
 		{
@@ -72,58 +72,58 @@ public partial class PlayerModel : Node3D
 		};
 
 		_head = CreateCube(
-			"Head",
-			new Vector3(0, 1.5f, 0),
-			new Vector3(0.8f, 0.8f, 0.8f),
-			skinMaterial
+		"Head",
+		new Vector3(0, 1.5f, 0),
+		new Vector3(0.8f, 0.8f, 0.8f),
+		skinMaterial
 		);
 
 		_body = CreateCube(
-			"Body",
-			new Vector3(0, 0.85f, 0),
-			new Vector3(0.65f, 0.8f, 0.35f),
-			_bodyMaterial
+		"Body",
+		new Vector3(0, 0.85f, 0),
+		new Vector3(0.65f, 0.8f, 0.35f),
+		_bodyMaterial
 		);
 
 		_leftArm = CreateCube(
-			"LeftArm",
-			new Vector3(-0.48f, 0.85f, 0),
-			new Vector3(0.25f, 0.75f, 0.3f),
-			_bodyMaterial
+		"LeftArm",
+		new Vector3(-0.48f, 0.85f, 0),
+		new Vector3(0.25f, 0.75f, 0.3f),
+		_bodyMaterial
 		);
 
 		_rightArm = CreateCube(
-			"RightArm",
-			new Vector3(0.48f, 0.85f, 0),
-			new Vector3(0.25f, 0.75f, 0.3f),
-			_bodyMaterial
+		"RightArm",
+		new Vector3(0.48f, 0.85f, 0),
+		new Vector3(0.25f, 0.75f, 0.3f),
+		_bodyMaterial
 		);
 
 		_leftLeg = CreateCube(
-			"LeftLeg",
-			new Vector3(-0.18f, 0.3f, 0),
-			new Vector3(0.3f, 0.6f, 0.3f),
-			_pantsMaterial
+		"LeftLeg",
+		new Vector3(-0.18f, 0.3f, 0),
+		new Vector3(0.3f, 0.6f, 0.3f),
+		_pantsMaterial
 		);
 
 		_rightLeg = CreateCube(
-			"RightLeg",
-			new Vector3(0.18f, 0.3f, 0),
-			new Vector3(0.3f, 0.6f, 0.3f),
-			_pantsMaterial
+		"RightLeg",
+		new Vector3(0.18f, 0.3f, 0),
+		new Vector3(0.3f, 0.6f, 0.3f),
+		_pantsMaterial
 		);
 	}
 
 	public void SetCharacter(int characterId)
 	{
 		Texture2D face =
-			FaceTextureFactory.LoadPlayerFace(characterId);
+		FaceTextureFactory.LoadPlayerFace(characterId);
 
 		StandardMaterial3D faceMaterial = new()
 		{
 			AlbedoTexture = face,
 			TextureFilter =
-				BaseMaterial3D.TextureFilterEnum.Nearest,
+			BaseMaterial3D.TextureFilterEnum.Nearest,
 			Roughness = 1.0f
 		};
 
@@ -136,33 +136,33 @@ public partial class PlayerModel : Node3D
 		switch (characterId)
 		{
 			case 0:
-				_bodyMaterial.AlbedoColor =
-					new Color("#2873B9");
+			_bodyMaterial.AlbedoColor =
+			new Color("#2873B9");
 
-				_pantsMaterial.AlbedoColor =
-					new Color("#303B56");
-				break;
+			_pantsMaterial.AlbedoColor =
+			new Color("#303B56");
+			break;
 
 			case 1:
-				_bodyMaterial.AlbedoColor =
-					new Color("#A43D36");
+			_bodyMaterial.AlbedoColor =
+			new Color("#A43D36");
 
-				_pantsMaterial.AlbedoColor =
-					new Color("#252525");
-				break;
+			_pantsMaterial.AlbedoColor =
+			new Color("#252525");
+			break;
 
 			default:
-				_bodyMaterial.AlbedoColor =
-					new Color("#D4A64C");
+			_bodyMaterial.AlbedoColor =
+			new Color("#D4A64C");
 
-				_pantsMaterial.AlbedoColor =
-					new Color("#704B32");
-				break;
+			_pantsMaterial.AlbedoColor =
+			new Color("#704B32");
+			break;
 		}
 	}
 
 	private ArrayMesh CreateTexturedHead(
-		Material material)
+	Material material)
 	{
 		Vector3[] vertices =
 		{
@@ -204,14 +204,14 @@ public partial class PlayerModel : Node3D
 		};
 
 		Vector3[] normals =
-{
-	Vector3.Back,    // Z+
-	Vector3.Forward, // Z-
-	Vector3.Left,
-	Vector3.Right,
-	Vector3.Up,
-	Vector3.Down
-};
+		{
+			Vector3.Back,    // Z+
+			Vector3.Forward, // Z-
+			Vector3.Left,
+			Vector3.Right,
+			Vector3.Up,
+			Vector3.Down
+		};
 
 		Vector2[] faceUV =
 		{
@@ -261,8 +261,8 @@ public partial class PlayerModel : Node3D
 		ArrayMesh result = new();
 
 		result.AddSurfaceFromArrays(
-			Mesh.PrimitiveType.Triangles,
-			arrays
+		Mesh.PrimitiveType.Triangles,
+		arrays
 		);
 
 		result.SurfaceSetMaterial(0, material);
@@ -278,24 +278,24 @@ public partial class PlayerModel : Node3D
 	public void AnimateWalk(float speed)
 	{
 		if (_leftLeg == null)
-			return;
+		return;
 
 		_animationTime += speed * 0.12f;
 
 		float swing = Mathf.Sin(_animationTime) * 0.65f;
 
 		_leftLeg.Rotation = new Vector3(swing, 0, 0);
-_rightLeg.Rotation = new Vector3(-swing, 0, 0);
+		_rightLeg.Rotation = new Vector3(-swing, 0, 0);
 
-_leftArm.Rotation = new Vector3(-swing, 0, 0);
-_rightArm.Rotation = new Vector3(swing, 0, 0);
+		_leftArm.Rotation = new Vector3(-swing, 0, 0);
+		_rightArm.Rotation = new Vector3(swing, 0, 0);
 
 	}
 
 	public void StopAnimation()
 	{
 		if (_leftLeg == null)
-			return;
+		return;
 
 		_leftLeg.Rotation = Vector3.Zero;
 		_rightLeg.Rotation = Vector3.Zero;

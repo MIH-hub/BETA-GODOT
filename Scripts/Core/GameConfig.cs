@@ -43,17 +43,17 @@ public static class GameConfig
 	public static Vector2I WorldToChunk(Vector3 worldPosition)
 	{
 		return new Vector2I(
-			Mathf.FloorToInt(worldPosition.X / ChunkSize),
-			Mathf.FloorToInt(worldPosition.Z / ChunkSize)
+		Mathf.FloorToInt(worldPosition.X / ChunkSize),
+		Mathf.FloorToInt(worldPosition.Z / ChunkSize)
 		);
 	}
 
 	public static Vector3I WorldToBlock(Vector3 worldPosition)
 	{
 		return new Vector3I(
-			Mathf.FloorToInt(worldPosition.X),
-			Mathf.FloorToInt(worldPosition.Y),
-			Mathf.FloorToInt(worldPosition.Z)
+		Mathf.FloorToInt(worldPosition.X),
+		Mathf.FloorToInt(worldPosition.Y),
+		Mathf.FloorToInt(worldPosition.Z)
 		);
 	}
 

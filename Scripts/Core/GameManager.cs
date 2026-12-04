@@ -15,15 +15,15 @@ public partial class GameManager : Node
 	}
 
 	public CharacterId SelectedCharacter { get; private set; }
-		= CharacterId.Windyai32;
+	= CharacterId.Windyai32;
 
 	public WorldManager World { get; set; }
 
 	public int Health { get; private set; }
-		= GameConfig.PlayerMaxHealth;
+	= GameConfig.PlayerMaxHealth;
 
 	public int Hunger { get; private set; }
-		= GameConfig.PlayerMaxHunger;
+	= GameConfig.PlayerMaxHunger;
 
 	public bool IsGameStarted { get; private set; }
 
@@ -68,8 +68,8 @@ public partial class GameManager : Node
 		SelectedCharacter = character;
 
 		EmitSignal(
-			SignalName.CharacterChanged,
-			(int)character
+		SignalName.CharacterChanged,
+		(int)character
 		);
 	}
 
@@ -83,7 +83,7 @@ public partial class GameManager : Node
 	public void DamagePlayer(int amount)
 	{
 		if (amount <= 0 || Health <= 0)
-			return;
+		return;
 
 		Health = Mathf.Max(0, Health - amount);
 
@@ -93,11 +93,11 @@ public partial class GameManager : Node
 	public void HealPlayer(int amount)
 	{
 		if (amount <= 0 || Health <= 0)
-			return;
+		return;
 
 		Health = Mathf.Min(
-			GameConfig.PlayerMaxHealth,
-			Health + amount
+		GameConfig.PlayerMaxHealth,
+		Health + amount
 		);
 
 		EmitSignal(SignalName.HealthChanged, Health);
@@ -106,9 +106,9 @@ public partial class GameManager : Node
 	public void ChangeHunger(int amount)
 	{
 		Hunger = Mathf.Clamp(
-			Hunger + amount,
-			0,
-			GameConfig.PlayerMaxHunger
+		Hunger + amount,
+		0,
+		GameConfig.PlayerMaxHunger
 		);
 
 		EmitSignal(SignalName.HungerChanged, Hunger);
@@ -118,7 +118,7 @@ public partial class GameManager : Node
 	{
 		if (!IsGameStarted || IsPaused)
 
-			return;
+		return;
 
 		HungerTimer += (float)delta;
 
@@ -146,11 +146,11 @@ public partial class GameManager : Node
 	public override void _ExitTree()
 	{
 		if (Instance == this)
-			Instance = null;
+		Instance = null;
 	}
 	public void SetPaused(bool paused)
-{
-	IsPaused = paused;
-}
+	{
+		IsPaused = paused;
+	}
 
 }

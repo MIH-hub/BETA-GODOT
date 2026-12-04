@@ -11,41 +11,41 @@ public static class FaceTextureFactory
 	public static Texture2D LoadPlayerFace(int characterId)
 	{
 		string path =
-			$"res://textures/players/face_{characterId}.png";
+		$"res://textures/players/face_{characterId}.png";
 
 		return LoadOrCreate(
-			path,
-			characterId,
-			false
+		path,
+		characterId,
+		false
 		);
 	}
 
 	public static Texture2D LoadMobFace(
-		int characterId,
-		string mobType)
+	int characterId,
+	string mobType)
 	{
 		string path =
-			$"res://textures/mobs/{characterId}/{mobType}_face.png";
+		$"res://textures/mobs/{characterId}/{mobType}_face.png";
 
 		return LoadOrCreate(
-			path,
-			characterId,
-			true
+		path,
+		characterId,
+		true
 		);
 	}
 
 	private static Texture2D LoadOrCreate(
-		string path,
-		int characterId,
-		bool isMob)
+	string path,
+	int characterId,
+	bool isMob)
 	{
 		if (Cache.TryGetValue(path, out Texture2D cached))
-			return cached;
+		return cached;
 
 		if (ResourceLoader.Exists(path))
 		{
 			Texture2D texture =
-				ResourceLoader.Load<Texture2D>(path);
+			ResourceLoader.Load<Texture2D>(path);
 
 			if (texture != null)
 			{
@@ -55,13 +55,13 @@ public static class FaceTextureFactory
 		}
 
 		GD.Print(
-			$"[FaceTextureFactory] Missing texture: {path}. " +
-            "Generating fallback."
+		$"[FaceTextureFactory] Missing texture: {path}. " +
+		            "Generating fallback."
 		);
 
 		Texture2D fallback = CreateFallback(
-			characterId,
-			isMob
+		characterId,
+		isMob
 		);
 
 		Cache[path] = fallback;
@@ -70,16 +70,16 @@ public static class FaceTextureFactory
 	}
 
 	private static Texture2D CreateFallback(
-		int characterId,
-		bool isMob)
+	int characterId,
+	bool isMob)
 	{
 		const int size = 64;
 
 		Image image = Image.Create(
-			size,
-			size,
-			false,
-			Image.Format.Rgba8
+		size,
+		size,
+		false,
+		Image.Format.Rgba8
 		);
 
 		Color skin;
@@ -90,25 +90,25 @@ public static class FaceTextureFactory
 		switch (characterId)
 		{
 			case 0:
-				skin = new Color("#E7B58E");
-				hair = new Color("#51321F");
-				eye = new Color("#263D73");
-				mouth = new Color("#9C3535");
-				break;
+			skin = new Color("#E7B58E");
+			hair = new Color("#51321F");
+			eye = new Color("#263D73");
+			mouth = new Color("#9C3535");
+			break;
 
 			case 1:
-				skin = new Color("#E0A77D");
-				hair = new Color("#38251A");
-				eye = new Color("#171717");
-				mouth = new Color("#713B30");
-				break;
+			skin = new Color("#E0A77D");
+			hair = new Color("#38251A");
+			eye = new Color("#171717");
+			mouth = new Color("#713B30");
+			break;
 
 			default:
-				skin = new Color("#F0C5A3");
-				hair = new Color("#D8B76C");
-				eye = new Color("#493C32");
-				mouth = new Color("#A34A48");
-				break;
+			skin = new Color("#F0C5A3");
+			hair = new Color("#D8B76C");
+			eye = new Color("#493C32");
+			mouth = new Color("#A34A48");
+			break;
 		}
 
 		image.Fill(skin);
@@ -134,15 +134,15 @@ public static class FaceTextureFactory
 
 		// Глаза.
 		DrawRectangle(
-			image,
-			13, 27, 8, 8,
-			eye
+		image,
+		13, 27, 8, 8,
+		eye
 		);
 
 		DrawRectangle(
-			image,
-			43, 27, 8, 8,
-			eye
+		image,
+		43, 27, 8, 8,
+		eye
 		);
 
 		// Белые блики глаз.
@@ -151,61 +151,61 @@ public static class FaceTextureFactory
 
 		// Нос.
 		DrawRectangle(
-			image,
-			29, 34, 6, 8,
-			new Color("#C68F71")
+		image,
+		29, 34, 6, 8,
+		new Color("#C68F71")
 		);
 
 		// Рот.
 		DrawRectangle(
-			image,
-			22, 49, 20, 3,
-			mouth
+		image,
+		22, 49, 20, 3,
+		mouth
 		);
 
 		// Дополнительная линия рта.
 		DrawRectangle(
-			image,
-			25, 52, 14, 2,
-			mouth.Darkened(0.2f)
+		image,
+		25, 52, 14, 2,
+		mouth.Darkened(0.2f)
 		);
 
 		// Уши.
 		DrawRectangle(
-			image,
-			2, 28, 5, 14,
-			skin.Darkened(0.08f)
+		image,
+		2, 28, 5, 14,
+		skin.Darkened(0.08f)
 		);
 
 		DrawRectangle(
-			image,
-			57, 28, 5, 14,
-			skin.Darkened(0.08f)
+		image,
+		57, 28, 5, 14,
+		skin.Darkened(0.08f)
 		);
 
 		if (isMob)
 		{
 			// Небольшое отличие текстур мобов.
 			DrawRectangle(
-				image,
-				0, 0, 64, 5,
-				hair
+			image,
+			0, 0, 64, 5,
+			hair
 			);
 		}
 
 		ImageTexture texture =
-			ImageTexture.CreateFromImage(image);
+		ImageTexture.CreateFromImage(image);
 
 		return texture;
 	}
 
 	private static void DrawRectangle(
-		Image image,
-		int x,
-		int y,
-		int width,
-		int height,
-		Color color)
+	Image image,
+	int x,
+	int y,
+	int width,
+	int height,
+	Color color)
 	{
 		int maxX = image.GetWidth();
 		int maxY = image.GetHeight();
@@ -215,8 +215,8 @@ public static class FaceTextureFactory
 			for (int px = x; px < x + width; px++)
 			{
 				if (px < 0 || px >= maxX ||
-					py < 0 || py >= maxY)
-					continue;
+				py < 0 || py >= maxY)
+				continue;
 
 				image.SetPixel(px, py, color);
 			}
